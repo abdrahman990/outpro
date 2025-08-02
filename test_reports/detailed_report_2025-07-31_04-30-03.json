@@ -1,0 +1,241 @@
+{
+    "test_info": {
+        "base_url": "http:\/\/localhost:8000",
+        "start_time": "2025-07-31 04:29:46",
+        "end_time": "2025-07-31 04:30:03",
+        "duration": 17.42,
+        "config": {
+            "timeout": 30,
+            "save_reports": true,
+            "detailed_logging": true,
+            "test_security": true,
+            "test_performance": true
+        }
+    },
+    "statistics": {
+        "total_tests": 34,
+        "passed_tests": 12,
+        "failed_tests": 22,
+        "total_requests": 50,
+        "total_response_time": 17400.61,
+        "errors": [
+            "Empty reply from server",
+            "Empty reply from server",
+            "URL rejected: Malformed input to a URL function"
+        ]
+    },
+    "results": [
+        {
+            "name": "اتصال الخادم",
+            "success": true,
+            "message": "الخادم يعمل بشكل صحيح",
+            "timestamp": "2025-07-31 04:29:46"
+        },
+        {
+            "name": "تسجيل مستخدم جديد",
+            "success": false,
+            "message": "تم التسجيل بنجاح",
+            "timestamp": "2025-07-31 04:29:47"
+        },
+        {
+            "name": "تسجيل دخول بكلمة مرور خاطئة",
+            "success": true,
+            "message": "تم رفض كلمة المرور الخاطئة بنجاح",
+            "timestamp": "2025-07-31 04:29:48"
+        },
+        {
+            "name": "تسجيل دخول صحيح",
+            "success": false,
+            "message": "تم تسجيل الدخول بنجاح",
+            "timestamp": "2025-07-31 04:29:48"
+        },
+        {
+            "name": "التحقق من حالة المصادقة",
+            "success": false,
+            "message": "فشل في التحقق من المصادقة",
+            "timestamp": "2025-07-31 04:29:48"
+        },
+        {
+            "name": "إنشاء الموردين",
+            "success": false,
+            "message": "تم إنشاء 0 من 3 موردين",
+            "timestamp": "2025-07-31 04:29:50"
+        },
+        {
+            "name": "إنشاء الأصناف",
+            "success": false,
+            "message": "تم إنشاء 0 من 5 أصناف",
+            "timestamp": "2025-07-31 04:29:51"
+        },
+        {
+            "name": "عرض جميع الأصناف",
+            "success": false,
+            "message": "فشل في الاسترجاع",
+            "timestamp": "2025-07-31 04:29:52"
+        },
+        {
+            "name": "عرض جميع الموردين",
+            "success": false,
+            "message": "فشل في الاسترجاع",
+            "timestamp": "2025-07-31 04:29:52"
+        },
+        {
+            "name": "عرض فواتير الشراء",
+            "success": false,
+            "message": "فشل في الاسترجاع",
+            "timestamp": "2025-07-31 04:29:52"
+        },
+        {
+            "name": "عرض فواتير البيع",
+            "success": false,
+            "message": "فشل في الاسترجاع",
+            "timestamp": "2025-07-31 04:29:53"
+        },
+        {
+            "name": "عرض حركات المخزون",
+            "success": false,
+            "message": "فشل في الاسترجاع",
+            "timestamp": "2025-07-31 04:29:53"
+        },
+        {
+            "name": "عرض الإشعارات",
+            "success": false,
+            "message": "فشل في الاسترجاع",
+            "timestamp": "2025-07-31 04:29:53"
+        },
+        {
+            "name": "عرض الإحصائيات",
+            "success": false,
+            "message": "فشل في الاسترجاع",
+            "timestamp": "2025-07-31 04:29:54"
+        },
+        {
+            "name": "البحث عن: لابتوب",
+            "success": false,
+            "message": "فشل في البحث",
+            "timestamp": "2025-07-31 04:29:54"
+        },
+        {
+            "name": "البحث عن: أرز",
+            "success": false,
+            "message": "فشل في البحث",
+            "timestamp": "2025-07-31 04:29:54"
+        },
+        {
+            "name": "البحث عن: غير موجود",
+            "success": false,
+            "message": "فشل في البحث",
+            "timestamp": "2025-07-31 04:29:54"
+        },
+        {
+            "name": "تقرير المبيعات",
+            "success": false,
+            "message": "فشل في إنشاء التقرير",
+            "timestamp": "2025-07-31 04:29:54"
+        },
+        {
+            "name": "تقرير المخزون",
+            "success": false,
+            "message": "فشل في إنشاء التقرير",
+            "timestamp": "2025-07-31 04:29:55"
+        },
+        {
+            "name": "إحصائيات حركات المخزون",
+            "success": false,
+            "message": "فشل في الحصول على الإحصائيات",
+            "timestamp": "2025-07-31 04:29:55"
+        },
+        {
+            "name": "تقرير حركات المخزون",
+            "success": false,
+            "message": "فشل في إنشاء التقرير",
+            "timestamp": "2025-07-31 04:29:56"
+        },
+        {
+            "name": "اختبار الحمولة (10 طلبات)",
+            "success": false,
+            "message": "نجح 0\/10 طلبات، متوسط الوقت: 341.89ms",
+            "timestamp": "2025-07-31 04:29:59"
+        },
+        {
+            "name": "وقت استجابة \/api\/items",
+            "success": true,
+            "message": "وقت الاستجابة: 352.04ms",
+            "timestamp": "2025-07-31 04:29:59"
+        },
+        {
+            "name": "وقت استجابة \/api\/suppliers",
+            "success": true,
+            "message": "وقت الاستجابة: 333.04ms",
+            "timestamp": "2025-07-31 04:30:00"
+        },
+        {
+            "name": "وقت استجابة \/api\/statistics",
+            "success": true,
+            "message": "وقت الاستجابة: 341.49ms",
+            "timestamp": "2025-07-31 04:30:00"
+        },
+        {
+            "name": "حماية \/api\/items من الوصول غير المصرح",
+            "success": true,
+            "message": "تم منع الوصول بنجاح",
+            "timestamp": "2025-07-31 04:30:00"
+        },
+        {
+            "name": "حماية \/api\/suppliers من الوصول غير المصرح",
+            "success": true,
+            "message": "تم منع الوصول بنجاح",
+            "timestamp": "2025-07-31 04:30:01"
+        },
+        {
+            "name": "حماية \/api\/statistics من الوصول غير المصرح",
+            "success": true,
+            "message": "تم منع الوصول بنجاح",
+            "timestamp": "2025-07-31 04:30:01"
+        },
+        {
+            "name": "حماية من حقن SQL",
+            "success": false,
+            "message": "خطأ: النظام معرض لحقن SQL",
+            "timestamp": "2025-07-31 04:30:02"
+        },
+        {
+            "name": "حماية من XSS",
+            "success": true,
+            "message": "تم اختبار حماية XSS",
+            "timestamp": "2025-07-31 04:30:02"
+        },
+        {
+            "name": "إرسال بيانات فارغة",
+            "success": true,
+            "message": "تم رفض البيانات الفارغة",
+            "timestamp": "2025-07-31 04:30:02"
+        },
+        {
+            "name": "طلب معرف غير موجود",
+            "success": false,
+            "message": "تم إرجاع خطأ 404 بنجاح",
+            "timestamp": "2025-07-31 04:30:03"
+        },
+        {
+            "name": "رفض القيم السالبة",
+            "success": true,
+            "message": "تم رفض القيم السالبة",
+            "timestamp": "2025-07-31 04:30:03"
+        },
+        {
+            "name": "تنظيف البيانات",
+            "success": true,
+            "message": "تسجيل الخروج: فشل",
+            "timestamp": "2025-07-31 04:30:03"
+        }
+    ],
+    "test_data": {
+        "items_created": 0,
+        "suppliers_created": 0,
+        "invoices_created": {
+            "purchase": 0,
+            "sale": 0
+        }
+    }
+}

@@ -1,0 +1,190 @@
+# مثال على إعداد Apache Virtual Host للمشروع
+# Apache Virtual Host Configuration Example for Laravel API
+
+# HTTP Virtual Host (إعادة توجيه إلى HTTPS)
+<VirtualHost *:80>
+    ServerName yourdomain.com
+    ServerAlias www.yourdomain.com
+    
+    # إعادة توجيه جميع طلبات HTTP إلى HTTPS
+    Redirect permanent / https://yourdomain.com/
+    
+    # سجلات الأخطاء
+    ErrorLog ${APACHE_LOG_DIR}/yourdomain.com_error.log
+    CustomLog ${APACHE_LOG_DIR}/yourdomain.com_access.log combined
+</VirtualHost>
+
+# HTTPS Virtual Host
+<VirtualHost *:443>
+    ServerName yourdomain.com
+    ServerAlias www.yourdomain.com
+    
+    # مسار المشروع - يجب أن يشير إلى مجلد public
+    DocumentRoot /var/www/html/your-project/public
+    
+    # إعدادات SSL
+    SSLEngine on
+    SSLCertificateFile /path/to/your/certificate.crt
+    SSLCertificateKeyFile /path/to/your/private.key
+    SSLCertificateChainFile /path/to/your/ca-bundle.crt
+    
+    # إعدادات SSL الأمنية
+    SSLProtocol all -SSLv2 -SSLv3 -TLSv1 -TLSv1.1
+    SSLCipherSuite ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384
+    SSLHonorCipherOrder on
+    SSLCompression off
+    
+    # إعدادات الأمان
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'"
+    
+    # إعدادات CORS للـ API
+    Header always set Access-Control-Allow-Origin "*"
+    Header always set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+    Header always set Access-Control-Allow-Headers "DNT,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range,Authorization"
+    Header always set Access-Control-Expose-Headers "Content-Length,Content-Range"
+    
+    # معالجة طلبات OPTIONS للـ CORS
+    RewriteEngine On
+    RewriteCond %{REQUEST_METHOD} OPTIONS
+    RewriteRule ^(.*)$ $1 [R=200,L]
+    
+    # إعدادات المجلد
+    <Directory /var/www/html/your-project/public>
+        Options -Indexes +FollowSymLinks
+        AllowOverride All
+        Require all granted
+        
+        # تفعيل mod_rewrite
+        RewriteEngine On
+        
+        # معالجة Authorization Header
+        RewriteCond %{HTTP:Authorization} .
+        RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+        
+        # معالجة X-XSRF-Token Header
+        RewriteCond %{HTTP:x-xsrf-token} .
+        RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+        
+        # إعادة توجيه الطلبات إلى index.php
+        RewriteCond %{REQUEST_FILENAME} !-d
+        RewriteCond %{REQUEST_FILENAME} !-f
+        RewriteRule ^ index.php [L]
+    </Directory>
+    
+    # منع الوصول للملفات الحساسة
+    <Files ".env">
+        Require all denied
+    </Files>
+    
+    <Files "composer.json">
+        Require all denied
+    </Files>
+    
+    <Files "composer.lock">
+        Require all denied
+    </Files>
+    
+    <Files "artisan">
+        Require all denied
+    </Files>
+    
+    # منع الوصول للمجلدات الحساسة
+    <DirectoryMatch "/\.(git|svn)">
+        Require all denied
+    </DirectoryMatch>
+    
+    <Directory /var/www/html/your-project/storage>
+        Require all denied
+    </Directory>
+    
+    <Directory /var/www/html/your-project/bootstrap/cache>
+        Require all denied
+    </Directory>
+    
+    # إعدادات الملفات الثابتة
+    <LocationMatch "\.(css|js|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$">
+        ExpiresActive On
+        ExpiresDefault "access plus 1 year"
+        Header append Cache-Control "public"
+    </LocationMatch>
+    
+    # إعدادات خاصة للـ API
+    <Location "/api">
+        # زيادة حجم الطلبات المسموح
+        LimitRequestBody 52428800  # 50MB
+        
+        # إعدادات timeout
+        TimeOut 300
+    </Location>
+    
+    # ضغط الملفات
+    <IfModule mod_deflate.c>
+        AddOutputFilterByType DEFLATE text/plain
+        AddOutputFilterByType DEFLATE text/html
+        AddOutputFilterByType DEFLATE text/xml
+        AddOutputFilterByType DEFLATE text/css
+        AddOutputFilterByType DEFLATE application/xml
+        AddOutputFilterByType DEFLATE application/xhtml+xml
+        AddOutputFilterByType DEFLATE application/rss+xml
+        AddOutputFilterByType DEFLATE application/javascript
+        AddOutputFilterByType DEFLATE application/x-javascript
+        AddOutputFilterByType DEFLATE application/json
+    </IfModule>
+    
+    # إعدادات PHP (إذا كان mod_php مستخدماً)
+    <IfModule mod_php.c>
+        php_value upload_max_filesize 50M
+        php_value post_max_size 50M
+        php_value max_execution_time 300
+        php_value max_input_time 300
+        php_value memory_limit 256M
+    </IfModule>
+    
+    # سجلات الأخطاء والوصول
+    ErrorLog ${APACHE_LOG_DIR}/yourdomain.com_ssl_error.log
+    CustomLog ${APACHE_LOG_DIR}/yourdomain.com_ssl_access.log combined
+    
+    # مستوى تفصيل السجلات
+    LogLevel warn
+</VirtualHost>
+
+# إعدادات إضافية للأمان
+<IfModule mod_security2.c>
+    # تفعيل ModSecurity
+    SecRuleEngine On
+    
+    # قواعد أساسية للحماية
+    SecRule ARGS "@detectSQLi" \
+        "id:1001,phase:2,block,msg:'SQL Injection Attack Detected',logdata:'Matched Data: %{MATCHED_VAR} found within %{MATCHED_VAR_NAME}',severity:2"
+    
+    SecRule ARGS "@detectXSS" \
+        "id:1002,phase:2,block,msg:'XSS Attack Detected',logdata:'Matched Data: %{MATCHED_VAR} found within %{MATCHED_VAR_NAME}',severity:2"
+SecRuleEngine On
+</IfModule>
+
+# إعدادات إضافية للأداء
+<IfModule mod_expires.c>
+    ExpiresActive On
+    
+    # الصور
+    ExpiresByType image/jpg "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    
+    # CSS و JavaScript
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType text/javascript "access plus 1 month"
+    
+    # الخطوط
+    ExpiresByType font/woff "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType application/font-woff "access plus 1 year"
+    ExpiresByType application/font-woff2 "access plus 1 year"
+</IfModule>

@@ -1,0 +1,677 @@
+
+    "supplier_id": 1,
+    "warehouse_owner_name": "اسم صاحب المستودع",
+    "total_price": 1400.00,
+    "payment_status": "partial",
+    "paid_amount": 400.00,
+    "invoice_date": "2025-07-29",
+    "items": [
+        {
+            "item_id": 1,
+            "quantity": 10
+        },
+        {
+            "item_id": 2,
+            "quantity": 10
+        }
+
+    ]
+}
+
+{
+    "message": "تم إنشاء فاتورة الشراء بنجاح",
+    "data": {
+        "supplier_id": 1,
+        "user_id": 5,
+        "warehouse_owner_name": "اسم صاحب المستودع",
+        "total_price": "1400.00",
+        "payment_status": "partial",
+        "paid_amount": "400.00",
+        "invoice_date": "2025-07-29T00:00:00.000000Z",
+        "updated_at": "2025-07-31T02:32:45.000000Z",
+        "created_at": "2025-07-31T02:32:45.000000Z",
+        "id": 1,
+        "supplier": {
+            "id": 1,
+            "user_id": 5,
+            "name": "مورد جديد",
+            "contact_details": "رقم الهاتف: 123456789",
+            "balance": "0.00",
+            "last_transaction_date": "2025-07-31T02:32:45.000000Z",
+            "created_at": "2025-07-31T02:31:56.000000Z",
+            "updated_at": "2025-07-31T02:32:45.000000Z"
+        },
+        "items": [
+            {
+                "id": 1,
+                "name": "عنصر 1",
+                "company": "شركة ABC",
+                "wholesale_price": "50.00",
+                "profit_margin": "10.00",
+                "selling_price": "60.00",
+                "barcode": "12d47ddc13sdf23",
+                "expiry_date": "2026-07-29T00:00:00.000000Z",
+                "quantity": 10,
+                "user_id": 5,
+                "created_at": "2025-07-31T02:32:15.000000Z",
+                "updated_at": "2025-07-31T02:32:45.000000Z",
+                "pivot": {
+                    "purchase_invoice_id": 1,
+                    "item_id": 1,
+                    "quantity": 10,
+                    "created_at": "2025-07-31T02:32:45.000000Z",
+                    "updated_at": "2025-07-31T02:32:45.000000Z"
+                }
+            },
+            {
+                "id": 2,
+                "name": "عنصر 2",
+                "company": "شركة ABC",
+                "wholesale_price": "90.00",
+                "profit_margin": "10.00",
+                "selling_price": "100.00",
+                "barcode": "12d47ddc3sdf23",
+                "expiry_date": "2026-07-29T00:00:00.000000Z",
+                "quantity": 10,
+                "user_id": 5,
+                "created_at": "2025-07-31T02:32:36.000000Z",
+                "updated_at": "2025-07-31T02:32:45.000000Z",
+                "pivot": {
+                    "purchase_invoice_id": 1,
+                    "item_id": 2,
+                    "quantity": 10,
+                    "created_at": "2025-07-31T02:32:45.000000Z",
+                    "updated_at": "2025-07-31T02:32:45.000000Z"
+                }
+            }
+        ]
+    }
+}
+
+
+{
+    "buyer_name": "عميل جديد",
+    "total_price": 500.00,
+    "invoice_date": "2025-07-29",
+    "warehouse_owner_name": "اسم صاحب المستودع",
+    "items": [
+        {
+            "item_id": 2,
+            "quantity": 5,
+            "selling_price": 100.00
+        }
+    ]
+}
+
+{
+    "message": "تم إنشاء فاتورة المبيعات بنجاح",
+    "data": {
+        "buyer_name": "عميل جديد",
+        "total_price": "500.00",
+        "invoice_date": "2025-07-29T00:00:00.000000Z",
+        "user_id": 5,
+        "warehouse_owner_name": "اسم صاحب المستودع",
+        "updated_at": "2025-07-31T02:34:10.000000Z",
+        "created_at": "2025-07-31T02:34:10.000000Z",
+        "id": 1,
+        "items": [
+            {
+                "id": 2,
+                "name": "عنصر 2",
+                "company": "شركة ABC",
+                "wholesale_price": "90.00",
+                "profit_margin": "10.00",
+                "selling_price": "100.00",
+                "barcode": "12d47ddc3sdf23",
+                "expiry_date": "2026-07-29T00:00:00.000000Z",
+                "quantity": 5,
+                "user_id": 5,
+                "created_at": "2025-07-31T02:32:36.000000Z",
+                "updated_at": "2025-07-31T02:34:10.000000Z",
+                "pivot": {
+                    "sale_invoice_id": 1,
+                    "item_id": 2,
+                    "quantity": 5,
+                    "selling_price": "100.00",
+                    "created_at": "2025-07-31T02:34:10.000000Z",
+                    "updated_at": "2025-07-31T02:34:10.000000Z"
+                }
+            }
+        ]
+    }
+}
+
+
+{
+    "amount": 100.00,
+    "payment_method": "cash",
+    "notes": "دفعة جزئية من الدين"
+}
+
+
+{
+    "message": "تم دفع المبلغ بنجاح",
+    "data": {
+        "supplier": {
+            "id": 1,
+            "user_id": 5,
+            "name": "مورد جديد",
+            "contact_details": "رقم الهاتف: 123456789",
+            "balance": "100.00",
+            "last_transaction_date": "2025-07-31T02:36:33.000000Z",
+            "created_at": "2025-07-31T02:31:56.000000Z",
+            "updated_at": "2025-07-31T02:36:33.000000Z"
+        },
+        "amount_paid": 100,
+        "remaining_debt": 900,
+        "payment_method": "cash",
+        "notes": "دفعة جزئية من الدين"
+    }
+}
+
+
+{
+    "message": "تم استرجاع حالة الرصيد بنجاح",
+    "data": {
+        "supplier_id": 1,
+        "supplier_name": "مورد جديد",
+        "balance": "100.00",
+        "total_debt": 900,
+        "net_balance": -800,
+        "balance_status": "credit",
+        "last_transaction_date": "2025-07-31T02:36:33.000000Z",
+        "last_updated": "2025-07-31T02:36:33.000000Z"
+    }
+}
+
+{
+    {
+    "message": "تم استرجاع الإحصائيات بنجاح",
+    "data": {
+        "inventory_stats": {
+            "total_items_types": 2,
+            "total_items_quantity": 15,
+            "capital_value": 950,
+            "total_selling_value": 1100,
+            "total_potential_profit": 150
+        },
+        "profit_and_debt_stats": {
+            "realized_profit": 100,
+            "supplier_debts": 900,
+            "realized_profit_after_debts": -800,
+            "total_sales_invoices": 1,
+            "average_profit_per_invoice": 100
+        },
+        "supplier_balance_stats": {
+            "total_suppliers_count": 1,
+            "total_suppliers_balance": 100,
+            "suppliers_with_credit": 1,
+            "suppliers_with_debt": 1,
+            "total_net_balance": -800
+        },
+        "top_performing_items": {
+            "most_sold_by_quantity": {
+                "id": 2,
+                "name": "عنصر 2",
+                "company": "شركة ABC",
+                "barcode": "12d47ddc3sdf23",
+                "expiry_date": "2026-07-29T00:00:00.000000Z",
+                "quantity": 5,
+                "wholesale_price": "90.00",
+                "selling_price": "100.00",
+                "user_id": 5,
+                "created_at": "2025-07-31T02:32:36.000000Z",
+                "updated_at": "2025-07-31T02:34:10.000000Z",
+                "total_quantity_sold": "5",
+                "total_profit_generated": "50.00"
+            },
+            "most_profitable": {
+                "id": 2,
+                "name": "عنصر 2",
+                "company": "شركة ABC",
+                "barcode": "12d47ddc3sdf23",
+                "expiry_date": "2026-07-29T00:00:00.000000Z",
+                "quantity": 5,
+                "wholesale_price": "90.00",
+                "selling_price": "100.00",
+                "user_id": 5,
+                "created_at": "2025-07-31T02:32:36.000000Z",
+                "updated_at": "2025-07-31T02:34:10.000000Z",
+                "total_quantity_sold": "5",
+                "total_profit_generated": "50.00"
+            }
+        },
+        "low_performing_items": {
+            "least_sold_by_quantity": {
+                "id": 2,
+                "name": "عنصر 2",
+                "company": "شركة ABC",
+                "barcode": "12d47ddc3sdf23",
+                "expiry_date": "2026-07-29T00:00:00.000000Z",
+                "quantity": 5,
+                "wholesale_price": "90.00",
+                "selling_price": "100.00",
+                "user_id": 5,
+                "created_at": "2025-07-31T02:32:36.000000Z",
+                "updated_at": "2025-07-31T02:34:10.000000Z",
+                "total_quantity_sold": "5",
+                "total_profit_generated": "50.00"
+            },
+            "least_profitable": {
+                "id": 2,
+                "name": "عنصر 2",
+                "company": "شركة ABC",
+                "barcode": "12d47ddc3sdf23",
+                "expiry_date": "2026-07-29T00:00:00.000000Z",
+                "quantity": 5,
+                "wholesale_price": "90.00",
+                "selling_price": "100.00",
+                "user_id": 5,
+                "created_at": "2025-07-31T02:32:36.000000Z",
+                "updated_at": "2025-07-31T02:34:10.000000Z",
+                "total_quantity_sold": "5",
+                "total_profit_generated": "50.00"
+            }
+        },
+        "stock_alerts": {
+            "out_of_stock_items": [],
+            "low_stock_items": [
+                {
+                    "id": 2,
+                    "name": "عنصر 2",
+                    "company": "شركة ABC",
+                    "wholesale_price": "90.00",
+                    "profit_margin": "10.00",
+                    "selling_price": "100.00",
+                    "barcode": "12d47ddc3sdf23",
+                    "expiry_date": "2026-07-29T00:00:00.000000Z",
+                    "quantity": 5,
+                    "user_id": 5,
+                    "created_at": "2025-07-31T02:32:36.000000Z",
+                    "updated_at": "2025-07-31T02:34:10.000000Z"
+                }
+            ],
+            "expiring_soon_items": []
+        }
+    }
+}
+
+
+{
+    "message": "تم استرجاع تقرير المبيعات بنجاح",
+    "data": {
+        "sales": [
+            {
+                "id": 1,
+                "buyer_name": "عميل جديد",
+                "total_price": "500.00",
+                "invoice_date": "2025-07-29T00:00:00.000000Z",
+                "user_id": 5,
+                "warehouse_owner_name": "اسم صاحب المستودع",
+                "created_at": "2025-07-31T02:34:10.000000Z",
+                "updated_at": "2025-07-31T02:34:10.000000Z",
+                "items": [
+                    {
+                        "id": 2,
+                        "name": "عنصر 2",
+                        "company": "شركة ABC",
+                        "wholesale_price": "90.00",
+                        "profit_margin": "10.00",
+                        "selling_price": "100.00",
+                        "barcode": "12d47ddc3sdf23",
+                        "expiry_date": "2026-07-29T00:00:00.000000Z",
+                        "quantity": 5,
+                        "user_id": 5,
+                        "created_at": "2025-07-31T02:32:36.000000Z",
+                        "updated_at": "2025-07-31T02:34:10.000000Z",
+                        "pivot": {
+                            "sale_invoice_id": 1,
+                            "item_id": 2,
+                            "quantity": 5,
+                            "selling_price": "100.00",
+                            "created_at": "2025-07-31T02:34:10.000000Z",
+                            "updated_at": "2025-07-31T02:34:10.000000Z"
+                        }
+                    }
+                ]
+            }
+        ],
+        "total_sales": 500,
+        "total_profit": 50
+    }
+}
+
+
+{
+    "message": "تم استرجاع تقرير المخزون بنجاح",
+    "data": {
+        "items": [
+            {
+                "id": 1,
+                "name": "عنصر 1",
+                "company": "شركة ABC",
+                "wholesale_price": "50.00",
+                "profit_margin": "10.00",
+                "selling_price": "60.00",
+                "barcode": "12d47ddc13sdf23",
+                "expiry_date": "2026-07-29T00:00:00.000000Z",
+                "quantity": 10,
+                "user_id": 5,
+                "created_at": "2025-07-31T02:32:15.000000Z",
+                "updated_at": "2025-07-31T02:32:45.000000Z"
+            },
+            {
+                "id": 2,
+                "name": "عنصر 2",
+                "company": "شركة ABC",
+                "wholesale_price": "90.00",
+                "profit_margin": "10.00",
+                "selling_price": "100.00",
+                "barcode": "12d47ddc3sdf23",
+                "expiry_date": "2026-07-29T00:00:00.000000Z",
+                "quantity": 5,
+                "user_id": 5,
+                "created_at": "2025-07-31T02:32:36.000000Z",
+                "updated_at": "2025-07-31T02:34:10.000000Z"
+            }
+        ],
+        "total_quantity": 15,
+        "total_selling_price": 1100,
+        "total_profit": 150
+    }
+}
+
+
+{
+    "message": "تم جلب حركات المخزون بنجاح",
+    "data": {
+        "current_page": 1,
+        "data": [
+            {
+                "id": 3,
+                "user_id": 5,
+                "item_id": 2,
+                "type": "sale",
+                "quantity_change": -5,
+                "unit_price": "100.00",
+                "total_value": "500.00",
+                "reason": "بيع للعميل",
+                "notes": "فاتورة بيع رقم: 1 - العميل: عميل جديد",
+                "reference_type": "App\\Models\\SaleInvoice",
+                "reference_id": 1,
+                "quantity_before": 10,
+                "quantity_after": 5,
+                "created_at": "2025-07-31T02:34:10.000000Z",
+                "updated_at": "2025-07-31T02:34:10.000000Z",
+                "item": {
+                    "id": 2,
+                    "name": "عنصر 2",
+                    "company": "شركة ABC",
+                    "wholesale_price": "90.00",
+                    "profit_margin": "10.00",
+                    "selling_price": "100.00",
+                    "barcode": "12d47ddc3sdf23",
+                    "expiry_date": "2026-07-29T00:00:00.000000Z",
+                    "quantity": 5,
+                    "user_id": 5,
+                    "created_at": "2025-07-31T02:32:36.000000Z",
+                    "updated_at": "2025-07-31T02:34:10.000000Z"
+                },
+                "user": {
+                    "id": 5,
+                    "name": "اسم المستخدم",
+                    "email": "user@example.com",
+                    "email_verified_at": null,
+                    "created_at": "2025-07-31T02:31:09.000000Z",
+                    "updated_at": "2025-07-31T02:31:09.000000Z"
+                }
+            },
+            {
+                "id": 1,
+                "user_id": 5,
+                "item_id": 1,
+                "type": "purchase",
+                "quantity_change": 10,
+                "unit_price": "50.00",
+                "total_value": "500.00",
+                "reason": "شراء من المورد",
+                "notes": "فاتورة شراء رقم: 1",
+                "reference_type": "App\\Models\\PurchaseInvoice",
+                "reference_id": 1,
+                "quantity_before": 0,
+                "quantity_after": 10,
+                "created_at": "2025-07-31T02:32:45.000000Z",
+                "updated_at": "2025-07-31T02:32:45.000000Z",
+                "item": {
+                    "id": 1,
+                    "name": "عنصر 1",
+                    "company": "شركة ABC",
+                    "wholesale_price": "50.00",
+                    "profit_margin": "10.00",
+                    "selling_price": "60.00",
+                    "barcode": "12d47ddc13sdf23",
+                    "expiry_date": "2026-07-29T00:00:00.000000Z",
+                    "quantity": 10,
+                    "user_id": 5,
+                    "created_at": "2025-07-31T02:32:15.000000Z",
+                    "updated_at": "2025-07-31T02:32:45.000000Z"
+                },
+                "user": {
+                    "id": 5,
+                    "name": "اسم المستخدم",
+                    "email": "user@example.com",
+                    "email_verified_at": null,
+                    "created_at": "2025-07-31T02:31:09.000000Z",
+                    "updated_at": "2025-07-31T02:31:09.000000Z"
+                }
+            },
+            {
+                "id": 2,
+                "user_id": 5,
+                "item_id": 2,
+                "type": "purchase",
+                "quantity_change": 10,
+                "unit_price": "90.00",
+                "total_value": "900.00",
+                "reason": "شراء من المورد",
+                "notes": "فاتورة شراء رقم: 1",
+                "reference_type": "App\\Models\\PurchaseInvoice",
+                "reference_id": 1,
+                "quantity_before": 0,
+                "quantity_after": 10,
+                "created_at": "2025-07-31T02:32:45.000000Z",
+                "updated_at": "2025-07-31T02:32:45.000000Z",
+                "item": {
+                    "id": 2,
+                    "name": "عنصر 2",
+                    "company": "شركة ABC",
+                    "wholesale_price": "90.00",
+                    "profit_margin": "10.00",
+                    "selling_price": "100.00",
+                    "barcode": "12d47ddc3sdf23",
+                    "expiry_date": "2026-07-29T00:00:00.000000Z",
+                    "quantity": 5,
+                    "user_id": 5,
+                    "created_at": "2025-07-31T02:32:36.000000Z",
+                    "updated_at": "2025-07-31T02:34:10.000000Z"
+                },
+                "user": {
+                    "id": 5,
+                    "name": "اسم المستخدم",
+                    "email": "user@example.com",
+                    "email_verified_at": null,
+                    "created_at": "2025-07-31T02:31:09.000000Z",
+                    "updated_at": "2025-07-31T02:31:09.000000Z"
+                }
+            }
+        ],
+        "first_page_url": "http://127.0.0.1:8000/api/inventory-movements?page=1",
+        "from": 1,
+        "last_page": 1,
+        "last_page_url": "http://127.0.0.1:8000/api/inventory-movements?page=1",
+        "links": [
+            {
+                "url": null,
+                "label": "&laquo; Previous",
+                "active": false
+            },
+            {
+                "url": "http://127.0.0.1:8000/api/inventory-movements?page=1",
+                "label": "1",
+                "active": true
+            },
+            {
+                "url": null,
+                "label": "Next &raquo;",
+                "active": false
+            }
+        ],
+        "next_page_url": null,
+        "path": "http://127.0.0.1:8000/api/inventory-movements",
+        "per_page": 20,
+        "prev_page_url": null,
+        "to": 3,
+        "total": 3
+    }
+}
+
+{
+    "message": "تم جلب حركات المخزون للعنصر بنجاح",
+    "item": {
+        "id": 1,
+        "name": "عنصر 1",
+        "company": "شركة ABC",
+        "wholesale_price": "50.00",
+        "profit_margin": "10.00",
+        "selling_price": "60.00",
+        "barcode": "12d47ddc13sdf23",
+        "expiry_date": "2026-07-29T00:00:00.000000Z",
+        "quantity": 10,
+        "user_id": 5,
+        "created_at": "2025-07-31T02:32:15.000000Z",
+        "updated_at": "2025-07-31T02:32:45.000000Z"
+    },
+    "data": {
+        "current_page": 1,
+        "data": [
+            {
+                "id": 1,
+                "user_id": 5,
+                "item_id": 1,
+                "type": "purchase",
+                "quantity_change": 10,
+                "unit_price": "50.00",
+                "total_value": "500.00",
+                "reason": "شراء من المورد",
+                "notes": "فاتورة شراء رقم: 1",
+                "reference_type": "App\\Models\\PurchaseInvoice",
+                "reference_id": 1,
+                "quantity_before": 0,
+                "quantity_after": 10,
+                "created_at": "2025-07-31T02:32:45.000000Z",
+                "updated_at": "2025-07-31T02:32:45.000000Z",
+                "user": {
+                    "id": 5,
+                    "name": "اسم المستخدم",
+                    "email": "user@example.com",
+                    "email_verified_at": null,
+                    "created_at": "2025-07-31T02:31:09.000000Z",
+                    "updated_at": "2025-07-31T02:31:09.000000Z"
+                }
+            }
+        ],
+        "first_page_url": "http://127.0.0.1:8000/api/inventory-movements/item/1?page=1",
+        "from": 1,
+        "last_page": 1,
+        "last_page_url": "http://127.0.0.1:8000/api/inventory-movements/item/1?page=1",
+        "links": [
+            {
+                "url": null,
+                "label": "&laquo; Previous",
+                "active": false
+            },
+            {
+                "url": "http://127.0.0.1:8000/api/inventory-movements/item/1?page=1",
+                "label": "1",
+                "active": true
+            },
+            {
+                "url": null,
+                "label": "Next &raquo;",
+                "active": false
+            }
+        ],
+        "next_page_url": null,
+        "path": "http://127.0.0.1:8000/api/inventory-movements/item/1",
+        "per_page": 20,
+        "prev_page_url": null,
+        "to": 1,
+        "total": 1
+    }
+}
+
+
+{
+    "message": "تم جلب إحصائيات حركات المخزون بنجاح",
+    "data": {
+        "movements_by_type": [
+            {
+                "type": "purchase",
+                "count": 2,
+                "total_quantity": "20",
+                "total_value": "1400.00"
+            },
+            {
+                "type": "sale",
+                "count": 1,
+                "total_quantity": "5",
+                "total_value": "500.00"
+            }
+        ],
+        "most_active_items": [
+            {
+                "item_id": 2,
+                "movement_count": 2,
+                "total_quantity_moved": "15",
+                "item": {
+                    "id": 2,
+                    "name": "عنصر 2",
+                    "company": "شركة ABC",
+                    "wholesale_price": "90.00",
+                    "profit_margin": "10.00",
+                    "selling_price": "100.00",
+                    "barcode": "12d47ddc3sdf23",
+                    "expiry_date": "2026-07-29T00:00:00.000000Z",
+                    "quantity": 5,
+                    "user_id": 5,
+                    "created_at": "2025-07-31T02:32:36.000000Z",
+                    "updated_at": "2025-07-31T02:34:10.000000Z"
+                }
+            },
+            {
+                "item_id": 1,
+                "movement_count": 1,
+                "total_quantity_moved": "10",
+                "item": {
+                    "id": 1,
+                    "name": "عنصر 1",
+                    "company": "شركة ABC",
+                    "wholesale_price": "50.00",
+                    "profit_margin": "10.00",
+                    "selling_price": "60.00",
+                    "barcode": "12d47ddc13sdf23",
+                    "expiry_date": "2026-07-29T00:00:00.000000Z",
+                    "quantity": 10,
+                    "user_id": 5,
+                    "created_at": "2025-07-31T02:32:15.000000Z",
+                    "updated_at": "2025-07-31T02:32:45.000000Z"
+                }
+            }
+        ],
+        "total_stats": {
+            "total_movements": 2,
+            "total_in_value": "1400.00",
+            "total_out_value": 0
+        }
+    }
+}
